@@ -1,0 +1,4 @@
+interface:
+  display_name: "Knowledge Sync"
+  short_description: "Set up the vault and capture cross-project lessons"
+  default_prompt: "Use $knowledge-sync to check my Knowledge vault and save any reusable lessons from this project."
