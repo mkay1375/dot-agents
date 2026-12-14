@@ -22,9 +22,9 @@ Use one clone per OS user. On every system the vault belongs directly in the cur
 
 ## Capture knowledge shared across projects
 
-When project work yields an interesting, verified lesson useful in another project, also save it under `~/Knowledge/auto-added/`. Create the folder when first needed. Keep project-specific documentation with its project.
+When project work yields an interesting, verified lesson useful in another project, also save it under `~/Knowledge/Auto Added/`. Create the folder when first needed. Keep project-specific documentation with its project.
 
-- Search the vault first. Update a related auto-added note or create a descriptive Markdown file such as `auto-added/git/Retrying a failed push.md`. Link related notes with Obsidian wiki links. Skip duplicates.
+- Search the vault first. Update a related note in `Auto Added` or create a descriptive Markdown file such as `Auto Added/git/Retrying a failed push.md`. Link related notes with Obsidian wiki links. Skip duplicates.
 - Record the problem, when the lesson applies, the solution, how it was verified, and any limits. For example, explain how retrying a specific commit prevents publishing someone else's later commit. Skip routine task logs and untested guesses.
 - Generalize the lesson. Omit credentials, customer data, confidential project details and proprietary source. Respect project sharing rules and read-only requests. If sharing is unclear, leave the material in its project and ask before transferring it.
 
