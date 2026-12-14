@@ -13,6 +13,8 @@
 !/skills/cpcb/**
 !/skills/cleanup/
 !/skills/cleanup/**
+!/skills/knowledge-sync/
+!/skills/knowledge-sync/**
 !/skills/merge-prs/
 !/skills/merge-prs/**
 !/skills/do-e2e/
