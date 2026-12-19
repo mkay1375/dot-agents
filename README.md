@@ -15,7 +15,7 @@ The table shows how each harness finds user-level skills and instructions with i
 
 [Knowledge Sync](skills/knowledge-sync/SKILL.md) covers setting up the Obsidian vault at `~/Knowledge` and saving reusable lessons in `~/Knowledge/Auto Added/`.
 
-Some workflows depend on specific tools. [Review Desk](skills/review-desk/) uses a signed-in Codex CLI for discussion and generation. [Working with UI](skills/working-with-ui/) defaults to the Codex internal browser. [Do E2E](skills/do-e2e/) and [Merge PRs](skills/merge-prs/) include Codex review steps. Check each skill’s `SKILL.md` before using it with another harness.
+Some workflows depend on specific tools. [Review Desk](skills/review-desk/) uses a signed-in Codex CLI for discussion and generation. [Working with UI](skills/working-with-ui/) defaults to the Codex internal browser. [PR](skills/pr/) and [Merge PRs](skills/merge-prs/) include Codex review steps. Check each skill’s `SKILL.md` before using it with another harness.
 
 ## Installation
 

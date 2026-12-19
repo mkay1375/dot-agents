@@ -1,9 +1,9 @@
 ---
-name: do-e2e
+name: pr
 description: Explicitly invoked workflow to complete a coding task in a new Git worktree, commit all task changes, review and fix critical issues, push the branch, and deliver a GitHub PR or GitLab MR link.
 ---
 
-# Do E2E
+# PR
 
 Use only when explicitly invoked. Take the accompanying task through implementation and
 deliver a reviewable PR. Invocation authorizes creating a worktree and branch, committing
