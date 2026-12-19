@@ -17,8 +17,8 @@
 !/skills/knowledge-sync/**
 !/skills/merge-prs/
 !/skills/merge-prs/**
-!/skills/do-e2e/
-!/skills/do-e2e/**
+!/skills/pr/
+!/skills/pr/**
 !/skills/demo-ui/
 !/skills/demo-ui/**
 !/skills/working-with-ui/
