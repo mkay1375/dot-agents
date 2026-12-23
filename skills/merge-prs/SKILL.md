@@ -5,9 +5,10 @@ description: Review GitHub PRs or GitLab MRs in parallel, squash each into a sha
 
 Read PR/MR numbers from the user's request and preserve their order. With no numbers, select
 the user's open, non-draft requests, oldest first. Explicitly invoking this skill authorizes
-resolving conflicts, pushing critical fixes and test repairs to the selected branches, and
-creating and pushing integration branches, opening integration requests, merging them,
-and closing the included originals with links after verification; do not ask again before merging. It does not authorize deleting leftover local worktrees or local branches.
+resolving conflicts, pushing critical fixes and test repairs, creating and publishing
+integration branches and requests, merging batches or single requests, closing verified
+originals with links and removing eligible remote branches. Do not ask again before merging.
+Preserve local branches and worktrees until the user approves cleanup.
 
 ## Git server
 
@@ -69,8 +70,9 @@ by using an integration request. If policy forbids the batch, report the blocker
 
 For two or more eligible requests, use steps 3–5. For one, use the single-request path below.
 Identify existing integration requests by their linked source list and branch before starting.
-Avoid processing an integration request as another source alongside its originals. Resume only
-a verified matching run, otherwise report the overlap and stop that group.
+Never treat an integration request as a source or send it through the single-request path,
+even when selected alone. Resume it only after verifying its recorded sources, commits and
+target against the current selection and remote state. Otherwise report it and stop that group.
 
 Accept either a comment's exact first line or an exact
 standalone line in the request description: `Reviewed at <current head SHA>`. The description
@@ -136,7 +138,7 @@ Apply these rules to both source and integration reviews.
 ## 4. Assemble and review one integration branch
 
 1. Confirm all included sources are eligible and reviewed at their pinned heads. Skip and
-   report blocked sources and dependents before assembly. If only one remains, use the
+   report blocked sources and dependents before assembly. If none remain, release claims and report. If only one remains, use the
    single-request path. Create a fresh isolated worktree with a unique branch such as
    `merge-prs/batch-<run-id>` from the fetched target SHA.
 2. In order, start clean and run `git merge --squash <reviewed-source-sha>` for each source.
@@ -160,11 +162,11 @@ Apply these rules to both source and integration reviews.
 
 ## 5. Merge and verify
 
-Immediately before merging, refresh source eligibility, head SHAs, targets, review evidence,
+Immediately before merging, refresh integration and source eligibility, head SHAs, targets, review evidence,
 required checks and approvals, the target SHA and the integration head. Ignore only this run's
 own claims. If a source changes, reassess that source and rebuild in order from a clean target
-on a fresh branch. If the target advances, integrate the new target into the batch and resolve
-conflicts there. Repeat combined review, tests and CI after changes, reusing unchanged source
+on a fresh branch. If the target advances, merge it into the integration branch, resolve
+conflicts there and update the pinned target SHA. Repeat combined review, tests and CI after changes, reusing unchanged source
 reviews. Never accept unexpected integration commits or overwrite others' work. Report stale
 integration requests and stop on repeated movement.
 
