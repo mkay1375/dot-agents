@@ -138,8 +138,10 @@ Apply these rules to both source and integration reviews.
 ## 4. Assemble and review one integration branch
 
 1. Confirm all included sources are eligible and reviewed at their pinned heads. Skip and
-   report blocked sources and dependents before assembly. If none remain, release claims and report. If only one remains, use the
-   single-request path. Create a fresh isolated worktree with a unique branch such as
+   report blocked sources and dependents before assembly. If none remain, release claims
+   and report. If only one remains, use the single-request path. Fetch every included head,
+   including forks and previously reviewed sources, and verify each SHA against the plan.
+   Create a fresh isolated worktree with a unique branch such as
    `merge-prs/batch-<run-id>` from the fetched target SHA.
 2. In order, start clean and run `git merge --squash <reviewed-source-sha>` for each source.
    Inspect conflicts against both sides, request intent and tests. Preserve intended behavior
@@ -162,19 +164,21 @@ Apply these rules to both source and integration reviews.
 
 ## 5. Merge and verify
 
-Immediately before merging, refresh integration and source eligibility, head SHAs, targets, review evidence,
-required checks and approvals, the target SHA and the integration head. Ignore only this run's
-own claims. If a source changes, reassess that source and rebuild in order from a clean target
+Immediately before merging, recheck eligibility, head SHAs, targets, exact review evidence,
+required checks and approvals for the batch and all sources. Ignore only this run's claims.
+Stop if any required gate is unmet or a request becomes ineligible. Refresh the target SHA.
+If a source changes, reassess that source and rebuild in order from a clean target
 on a fresh branch. If the target advances, merge it into the integration branch, resolve
-conflicts there and update the pinned target SHA. Repeat combined review, tests and CI after changes, reusing unchanged source
-reviews. Never accept unexpected integration commits or overwrite others' work. Report stale
+conflicts there and update the pinned target SHA. Repeat combined review, tests and CI after changes,
+reusing unchanged source reviews. Never accept unexpected integration commits or overwrite others' work. Report stale
 integration requests and stop on repeated movement.
 
 Merge the integration request with a **regular merge commit**. On GitHub use
 `gh pr merge <batch> --merge --match-head-commit <reviewed-batch-sha>`. On GitLab verify
 the project uses merge commits and allows disabling squash, then use the merge API with
 `sha=<reviewed-batch-sha>` and `squash=false`. Do not squash, rebase or fast-forward the
-batch. If blocked by policy, report it. A queued merge is pending. Wait for server confirmation
+batch. If a required queue cannot guarantee the merge method, stop before enqueueing.
+If blocked by policy, report it. A queued merge is pending. Wait for server confirmation
 and verify the merge commit has the expected target and reviewed integration head as parents
 and is reachable from the fetched target. Report any mismatch and halt cleanup.
 
@@ -185,7 +189,7 @@ as included from server-confirmed merges. Report any failed closures.
 
 ### Single request
 
-For a standalone request, preserve direct squash merging. If behind, update its branch.
+For a standalone request, preserve direct squash merging. Fetch its current target and head. If behind, update its branch.
 Resolve conflicts by merging the fetched target in an isolated worktree, then verify and push.
 Review per step 3 if the head changed, evidence is missing or files overlap target changes.
 Wait for required CI, repair failures and repeat review and checks after changes. Recheck
