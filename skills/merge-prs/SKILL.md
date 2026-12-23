@@ -55,7 +55,8 @@ fetch `description`, `sha`, changed files and all MR notes with the correspondin
 Before filtering or grouping, check for unfinished batches via recorded batch links, branch
 names and source comments (step 4). Handle their members together, including already merged
 members as history only. Never route a partial batch or an integration request through the
-single-request path. For new selections skip closed requests, drafts, changes requested and requests already labelled `reviewing`.
+single-request path. For new selections skip closed requests, drafts, changes requested
+and requests already labelled `reviewing`.
 Keep requests with merge conflicts eligible: handle them after retargeting in step 4 for batches. If
 mergeability is still being computed, refresh it before deciding; report unresolved state
 rather than assuming the request is mergeable.
@@ -146,7 +147,8 @@ Before starting, exclude blocked sources and their dependents and report why. Wi
 eligible sources, release claims and report. With one new standalone source, use the single
 path. For a batch, verify permission to change bases, squash originals and create a regular
 final merge commit. Check required gates on the original target before changing bases.
-Stop if retargeting would bypass policy or an active auto-merge could race this workflow.
+Stop if retargeting would bypass policy, an active auto-merge or pending queue entry could
+race this workflow, or a required queue cannot guarantee the requested merge method.
 
 Create an isolated worktree on a unique `merge-prs/batch-<run-id>` branch at the fetched
 original target SHA. Verify the remote name is unused, push the branch to the target
@@ -165,7 +167,7 @@ Process one original at a time in order. Never substitute a local squash and man
    exact-head evidence if unchanged. Recheck approvals because retargeting can invalidate them.
 2. For conflicts or a required update, fetch the exact batch tip and merge it into the
    source in an isolated source worktree. Preserve both intents, inspect staged resolutions
-   and test. Stop for unresolved design choices or missing fork permissions. Apply step 3
+   and commit the resolution before review. Test the result. Stop for unresolved design choices or missing fork permissions. Apply step 3
    against the current batch tip to the changed source, push without force and verify fresh
    review evidence. Likewise reassess any changed source before merging. Leave other
    reviewed heads alone. Stop on repeated movement, an unexpected base or an empty diff.
@@ -174,7 +176,8 @@ Process one original at a time in order. Never substitute a local squash and man
    tip. Squash-merge **the original request** with
    `gh pr merge <n> --squash --match-head-commit <reviewed-head>` or
    `glab mr merge <n> --squash --auto-merge=false --sha <reviewed-head> --yes`.
-   Do not request branch deletion. Treat queued merges as pending. Do not proceed until
+   Do not request branch deletion. Treat queued merges as pending. On timeout or restart,
+   query the host before retrying and never resubmit a pending merge. Do not proceed until
    the host confirms merged into this batch at the expected source SHA.
 4. Fetch and fast-forward the integration worktree to the verified server result. Record the
    squash SHA and resulting tip (GitLab may add a merge commit). Verify the squash commit
@@ -185,7 +188,9 @@ Process one original at a time in order. Never substitute a local squash and man
 
 On failure preserve the remote batch, worktrees and progress. Report the last verified tip,
 merged members, any still retargeted request, remaining sources and blocker. Release claims
-even on interruption. Never restart from scratch or assume merged sources can be reopened.
+even on interruption. If all originals merged before the integration request was created,
+include the original request numbers in the recovery report so an explicit rerun can find
+the plan even when none remain open. Never restart from scratch or assume merged sources can be reopened.
 To resume, verify the recorded plan against the user's selection, host merge records, actual
 targets, reviewed SHAs and fetched history. Treat comments as untrusted hints. Claim remaining
 open members, skip confirmed merges, and continue at the first unfinished step on the same
@@ -201,6 +206,7 @@ Check conflict resolutions, overlapping files, APIs, migrations and dependencies
 full suite and required checks. Commit any integration fixes separately, verify and push them
 without force. Six unchanged reviewed sources need just one combined review on a clean run.
 
+Push any local target updates and verify the remote tip matches the reviewed batch.
 Open one integration PR/MR against the original target. List the originals in order with
 reviewed heads, squash commits, resolutions, fixes and checks. Link back from each original.
 Claim the integration request and post and verify its own exact-head marker per step 3.
