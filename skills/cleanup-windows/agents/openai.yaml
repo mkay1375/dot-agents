@@ -1,0 +1,3 @@
+interface:
+  display_name: "Cleanup Windows"
+  short_description: "Audit Windows storage and reclaim selected disk space"
