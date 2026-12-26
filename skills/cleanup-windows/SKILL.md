@@ -10,7 +10,7 @@ description: Diagnose Windows drive usage, identify reclaimable space, clean sel
 Treat "why is C: full?" and "what can I safely clean?" as read-only. Use the requested
 drive or default to the Windows system drive. Record free and total bytes with
 `Get-PSDrive -PSProvider FileSystem`. Run the bundled PowerShell script from this
-skill's directory, passing one local directory per call. Start broad, then drill down.
+skill's directory, passing one absolute local drive path per call. Start broad, then drill down.
 
 ```powershell
 .\scripts\Measure-Storage.ps1 -Path "$env:SystemDrive\"
@@ -18,7 +18,8 @@ skill's directory, passing one local directory per call. Start broad, then drill
 ```
 
 The script ranks immediate children by logical bytes including descendants. It skips
-reparse points and reports incomplete reads. Avoid summing multiple levels, hard links,
+detected reparse points and reports incomplete reads. Scan stable trees only.
+Concurrent changes to ancestor paths can invalidate the checks. Avoid summing multiple levels, hard links,
 or guest data and its host disk. Sparse files, compression and inaccessible paths can
 explain discrepancies. Report GiB consistently (bytes / 1GB in PowerShell).
 
@@ -72,13 +73,14 @@ cache estimates from the actual free-space delta, which can include unrelated ch
 
 1. Locate the specific VHDX using Docker's configured disk location or the matching
    WSL registration (distribution name and BasePath). Measure its host file and
-   check guest usage separately. Verify the Docker context, endpoint and builder are local before using
-   `docker system df` or pruning. Check guest usage with the local engine or use `df -h /` and `du -xhd1 /` inside the requested Linux distribution.
+   check guest usage separately. Verify the Docker context, endpoint and builder
+   are local before using `docker system df` or pruning. Use `df -h /` and
+   `du -xhd1 /` inside the requested Linux distribution.
    Cross-check mounts. Avoid starting stopped guests or engines for an audit without
    permission.
 2. For approved build cache removal, use `docker builder prune` scoped to the verified
-   builder. Inspect the proposed scope and prompt before confirming. Avoid system-wide prune, images, containers and volumes. Verify cache usage
-   afterward. Guest deletion alone may leave the host disk unchanged.
+   builder. Inspect the proposed scope and prompt before confirming. Avoid system-wide
+   prune, images, containers and volumes. Verify cache usage afterward. Guest deletion alone may leave the host disk unchanged.
 3. For requested compaction, check running containers, auto-removal, mounted data,
    WSL jobs and temporary work that a restart might erase. Resolve interruption and
    data-loss risks with the user first. Preserve unrelated work. If supported, trim

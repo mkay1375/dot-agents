@@ -8,13 +8,21 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$root = Get-Item -LiteralPath $Path -Force
-if ($root -isnot [System.IO.DirectoryInfo] -or $root.FullName.StartsWith('\\')) {
-    throw 'Choose a local directory.'
+if ($Path -notmatch '^[a-z]:[\\/]') {
+    throw 'Choose an absolute local path with a drive letter.'
 }
+$drive = [IO.DriveInfo]::new($Path.Substring(0, 3))
+if ($drive.DriveType -notin 'Fixed', 'Removable', 'Ram') {
+    throw 'Choose a local storage drive.'
+}
+$root = [IO.DirectoryInfo]::new($Path)
+$chain = [Collections.Generic.Stack[IO.DirectoryInfo]]::new()
 for ($parent = $root; $null -ne $parent; $parent = $parent.Parent) {
-    if ($parent.Attributes -band [IO.FileAttributes]::ReparsePoint) {
-        throw "Refusing to scan through $($parent.FullName)"
+    $chain.Push($parent)
+}
+foreach ($directory in $chain) {
+    if (!$directory.Exists -or ($directory.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw "Refusing to scan through $($directory.FullName)"
     }
 }
 
@@ -29,6 +37,13 @@ $rows = foreach ($child in $root.GetFileSystemInfos()) {
     while ($pending.Count) {
         $item = $pending.Pop()
         try {
+            if ($item -is [IO.DirectoryInfo]) {
+                $item.Refresh()
+                if (!$item.Exists) {
+                    $unreadable++
+                    continue
+                }
+            }
             if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) {
                 $skipped++
             } elseif ($item -is [IO.DirectoryInfo]) {
