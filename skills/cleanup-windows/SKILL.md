@@ -88,7 +88,7 @@ cache estimates from the actual free-space delta, which can include unrelated ch
 3. For requested compaction, check running containers, auto-removal, mounted data,
    WSL jobs and temporary work that a restart might erase. Resolve interruption and
    data-loss risks with the user first. Preserve unrelated work. If supported, trim
-   only the verified guest filesystem with `fstrim -v` before stopping it.
+   only the verified guest filesystem with `fstrim -v <verified-mountpoint>` before stopping it.
 4. Stop only the necessary services. Docker integration may restart Ubuntu. Check
    again before escalating to a wider shutdown, which affects every distribution.
    Verify the exact dynamic disk is detached and remains offline. Never delete,

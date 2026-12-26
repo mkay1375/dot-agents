@@ -15,6 +15,10 @@ $drive = [IO.DriveInfo]::new($Path.Substring(0, 3))
 if ($drive.DriveType -notin 'Fixed', 'Removable', 'Ram') {
     throw 'Choose a local storage drive.'
 }
+$mappings = & "$env:SystemRoot\System32\subst.exe"
+if ($LASTEXITCODE -ne 0 -or ($mappings -match ('^' + $Path.Substring(0, 2)))) {
+    throw 'Use the underlying local drive path instead of a substituted drive.'
+}
 $root = [IO.DirectoryInfo]::new($Path)
 $chain = [Collections.Generic.Stack[IO.DirectoryInfo]]::new()
 for ($parent = $root; $null -ne $parent; $parent = $parent.Parent) {
