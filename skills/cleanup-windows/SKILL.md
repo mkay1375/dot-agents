@@ -78,9 +78,13 @@ cache estimates from the actual free-space delta, which can include unrelated ch
    `du -xhd1 /` inside the requested Linux distribution.
    Cross-check mounts. Avoid starting stopped guests or engines for an audit without
    permission.
-2. For approved build cache removal, use `docker builder prune` scoped to the verified
-   builder. Inspect the proposed scope and prompt before confirming. Avoid system-wide
-   prune, images, containers and volumes. Verify cache usage afterward. Guest deletion alone may leave the host disk unchanged.
+2. For approved build cache removal, inspect the builder and all its nodes with
+   `docker buildx inspect <name>`. Stop if any endpoint is remote or uncertain.
+   Measure with `docker buildx du --builder <name>`, prune only the approved scope
+   with `docker buildx prune --builder <name>`, then repeat the same measurement.
+   Keep the verified context and builder fixed throughout. Check the prompt and
+   avoid system-wide prune, images, containers and volumes. Guest deletion alone
+   may leave the host disk unchanged.
 3. For requested compaction, check running containers, auto-removal, mounted data,
    WSL jobs and temporary work that a restart might erase. Resolve interruption and
    data-loss risks with the user first. Preserve unrelated work. If supported, trim
