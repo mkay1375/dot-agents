@@ -13,7 +13,9 @@ The table shows how each harness finds user-level skills and instructions with i
 | [Gemini CLI](https://geminicli.com/docs/cli/skills/) | Yes | [`~/.gemini/GEMINI.md`](https://geminicli.com/docs/cli/gemini-md/) |
 | [Claude Code](https://code.claude.com/docs/en/skills) | No. Link individual skills under `~/.claude/skills/`. | [`~/.claude/CLAUDE.md`](https://code.claude.com/docs/en/memory) |
 
-[Cleanup Windows](skills/cleanup-windows/) audits drive usage with a read-only PowerShell scanner and guides selected cache cleanup and Docker Desktop or WSL2 disk compaction.
+[Cleanup Mac](skills/cleanup-mac/) and [Cleanup Windows](skills/cleanup-windows/) measure disk usage and guide selective cleanup. The Mac skill covers APFS, developer caches and Docker Desktop. The Windows skill includes a PowerShell scanner and Docker Desktop or WSL2 disk compaction.
+
+Full cleanups on either platform use [Cleanup](skills/cleanup/) to plan worktree and branch cleanup across project repositories. Keep these skills together. Use `$cleanup` alone for the current repository or `$cleanup --all-repos --dry-run` to preview all projects. Disk audits are read-only. Git deletions require approval of a specific plan.
 
 [Knowledge Sync](skills/knowledge-sync/SKILL.md) covers setting up the Obsidian vault at `~/Knowledge` and saving reusable lessons in `~/Knowledge/Auto Added/`.
 

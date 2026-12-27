@@ -1,0 +1,3 @@
+interface:
+  display_name: "Cleanup Mac"
+  short_description: "Audit Mac storage and clean up files and Git repositories"

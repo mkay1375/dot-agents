@@ -1,9 +1,14 @@
 ---
 name: cleanup-windows
-description: Diagnose Windows drive usage, identify reclaimable space, clean selected caches and old JetBrains plugins, and compact Docker Desktop or WSL2 virtual disks. Use for Windows storage requests, including read-only audits. For Git branch and worktree cleanup use the separate cleanup skill.
+description: Audit Windows drive usage, clean selected caches and old JetBrains plugins, and compact Docker Desktop or WSL2 virtual disks. Full Windows cleanups include Git worktrees and branches across all project repositories.
 ---
 
-# Windows disk cleanup
+# Windows cleanup
+
+By default, a full cleanup includes storage and [Git cleanup](../cleanup/SKILL.md)
+across all project repositories (`--all-repos`). Follow the [project guide](../cleanup/references/projects.md)
+to separate build artifacts from worktrees and branches. Keep targeted requests
+within the named scope. `--dry-run` stops at the plan.
 
 ## Measure before changing anything
 
