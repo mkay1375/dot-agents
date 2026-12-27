@@ -13,6 +13,8 @@
 !/skills/cpcb/**
 !/skills/cleanup/
 !/skills/cleanup/**
+!/skills/cleanup-mac/
+!/skills/cleanup-mac/**
 !/skills/cleanup-windows/
 !/skills/cleanup-windows/**
 !/skills/knowledge-sync/
